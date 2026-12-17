@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Room above the title for the moon in the menu's night sky. -->
+    <dimen name="menu_title_top">72dp</dimen>
+    <!-- Side padding of the menu buttons; wide screens keep them a comfortable width. -->
+    <dimen name="menu_side">24dp</dimen>
+</resources>

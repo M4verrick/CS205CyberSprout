@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <cs205.project.cybersprout2.GameView
+        android:id="@+id/game_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/a11y_game_area" />
+
+    <!-- Real Android views on top of the canvas, so TalkBack can read and press them. -->
+    <FrameLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Sits in the top-left corner of the status panel that WorldPainter draws. -->
+        <ImageButton
+            android:id="@+id/pause_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/round_button"
+            android:contentDescription="@string/pause"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/pause_pixel" />
+
+        <!-- Below the status panel: weather, short announcements and the first-game lessons. -->
+        <LinearLayout
+            android:id="@+id/messages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+
+            <TextView
+                android:id="@+id/weather"
+                style="@style/CyberText.Message"
+                android:background="@drawable/banner_bg"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/toast"
+                style="@style/CyberText.Message"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/toast_bg"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/coach"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/toast_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/coach_text"
+                    style="@style/CyberText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/coach_skip"
+                    style="@style/CyberButton.Text"
+                    android:text="@string/coach_skip" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/card_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="24dp"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <ImageView
+                    android:id="@+id/card_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:accessibilityHeading="true"
+                    android:contentDescription="@string/paused_title"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/paused_banner" />
+
+                <TextView
+                    android:id="@+id/card_body"
+                    style="@style/CyberText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_horizontal" />
+
+                <Button
+                    android:id="@+id/card_primary"
+                    style="@style/CyberButton"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/resume" />
+
+                <Button
+                    android:id="@+id/card_secondary"
+                    style="@style/CyberButton.Secondary"
+                    android:text="@string/restart" />
+
+                <Button
+                    android:id="@+id/card_tertiary"
+                    style="@style/CyberButton.Secondary"
+                    android:text="@string/main_menu" />
+            </LinearLayout>
+        </ScrollView>
+
+    </FrameLayout>
+
+    <!-- End of a game: the numbers over a dark sky, the plant left in view below. -->
+    <ScrollView
+        android:id="@+id/results"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/results_scrim"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/results_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="28dp"
+                android:paddingTop="40dp"
+                android:paddingEnd="28dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:id="@+id/results_daily"
+                    style="@style/CyberText.Caption"
+                    android:layout_marginBottom="4dp"
+                    android:textColor="@color/cyan" />
+
+                <TextView
+                    android:id="@+id/results_title"
+                    style="@style/CyberText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="-0.02"
+                    android:textSize="34sp" />
+
+                <LinearLayout
+                    android:id="@+id/results_score_row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:focusable="true"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/results_score"
+                        style="@style/CyberText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:fontFeatureSettings="tnum"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/amber"
+                        android:textSize="60sp" />
+
+                    <TextView
+                        android:id="@+id/results_new_best"
+                        style="@style/CyberText.Caption"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/tag_bg"
+                        android:importantForAccessibility="no"
+                        android:paddingStart="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="3dp"
+                        android:text="@string/results_new_best"
+                        android:textColor="@color/night"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/Stat">
+
+                        <TextView
+                            style="@style/CyberText.Caption"
+                            android:text="@string/results_stage" />
+
+                        <TextView
+                            android:id="@+id/results_stage"
+                            style="@style/StatValue" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Stat">
+
+                        <TextView
+                            style="@style/CyberText.Caption"
+                            android:text="@string/results_time" />
+
+                        <TextView
+                            android:id="@+id/results_time"
+                            style="@style/StatValue" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Stat">
+
+                        <TextView
+                            android:id="@+id/results_best_label"
+                            style="@style/CyberText.Caption"
+                            android:text="@string/results_best" />
+
+                        <TextView
+                            android:id="@+id/results_best"
+                            style="@style/StatValue" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/results_again"
+                        style="@style/CyberButton"
+                        android:layout_width="0dp"
+                        android:layout_marginTop="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/play_again" />
+
+                    <Button
+                        android:id="@+id/results_menu"
+                        style="@style/CyberButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="0dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/main_menu" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+</FrameLayout>

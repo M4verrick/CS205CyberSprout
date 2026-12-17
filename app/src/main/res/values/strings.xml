@@ -1,3 +1,66 @@
 <resources>
-    <string name="app_name">CyberSprout2</string>
+    <string name="app_name">CyberSprout</string>
+
+    <!-- Main menu -->
+    <string name="menu_tagline">Singapore, 2100. Grow a sprout in the sky gardens.</string>
+    <string name="menu_play">Play</string>
+    <string name="menu_daily">Daily garden</string>
+    <string name="menu_daily_new">%1$s · same storms for everyone today</string>
+    <string name="menu_daily_best">%1$s · today\'s best %2$,d</string>
+    <string name="menu_daily_bloomed">%1$s · today\'s best %2$,d, bloomed in %3$s</string>
+    <string name="menu_how_to_play">How to play</string>
+    <string name="menu_sound">Sound</string>
+    <string name="menu_vibration">Vibration</string>
+    <string name="menu_best">Best score %1$,d</string>
+    <string name="menu_scene">A full-grown sunflower on a floating planter above the night skyline</string>
+
+    <!-- Game screen -->
+    <string name="a11y_game_area">Garden. Hold the right half of the screen to water, the left half to add fertiliser.</string>
+    <string name="a11y_status">Stage %1$d of %2$d. Growth %3$d percent, %4$s. Water %5$d percent, %6$s. Nutrients %7$d percent, %8$s. %9$s. Score %10$,d.</string>
+    <string name="pause">Pause</string>
+    <string name="hud_water">Water</string>
+    <string name="hud_nutrients">Nutrients</string>
+    <string name="hud_low">Too low</string>
+    <string name="hud_high">Too high</string>
+    <string name="hud_ok">Ideal</string>
+    <string name="hud_growing">Growing</string>
+    <string name="hud_growing_night">Growing slowly</string>
+    <string name="hud_wilting">Wilting</string>
+    <string name="hud_stage">Stage %1$d of %2$d</string>
+    <string name="hud_score">Score %1$,d</string>
+
+    <string name="coach_water">Hold the right side to water</string>
+    <string name="coach_feed">Now hold the left side to feed</string>
+    <string name="coach_band">Keep both bars between the white marks</string>
+    <string name="coach_skip">Skip</string>
+
+    <string name="weather_none">Clear skies</string>
+    <string name="weather_warn_heat">Heat wave coming. Water drains fast.</string>
+    <string name="weather_warn_storm">Storm coming. Soil floods, fertiliser washes out.</string>
+    <string name="weather_heat">Heat wave: keep watering</string>
+    <string name="weather_heat_wait">Heat wave: water is high, let it drain</string>
+    <string name="weather_storm">Storm: stop watering, add fertiliser</string>
+    <string name="weather_storm_wait">Storm: stop watering, fertiliser is high</string>
+    <string name="event_stage_up">Stage %1$d of %2$d</string>
+    <string name="event_stage_down">Shrank to stage %1$d</string>
+    <string name="daily_start">Daily garden, %1$s</string>
+
+    <string name="paused_title">Paused</string>
+    <string name="paused_body">Stage %1$d of %2$d · Score %3$,d</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="main_menu">Main menu</string>
+
+    <string name="won_title">Full bloom</string>
+    <string name="lost_title">The sprout wilted</string>
+    <string name="results_daily">Daily garden · %1$s</string>
+    <string name="results_new_best">New best</string>
+    <string name="results_stage">Highest stage</string>
+    <string name="results_stage_value">%1$d of %2$d</string>
+    <string name="results_time">Garden time</string>
+    <string name="results_best">Best</string>
+    <string name="results_best_today">Today\'s best</string>
+    <string name="results_previous_best">Previous best</string>
+    <string name="results_score_a11y">Score %1$,d</string>
+    <string name="play_again">Play again</string>
 </resources>
